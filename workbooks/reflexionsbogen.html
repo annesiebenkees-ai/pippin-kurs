@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflexionsbogen – Mein Windelfrei-Weg · Pippin die Windelfreimaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --offwhite:#efede5;
+    --card:#ffffff;
+    --lavendel:#a898c8;
+    --orange:#f87222;
+    --ink:#3a3340;
+    --line:#d9d2c4;
+  }
+
+  @page { size: A4; margin: 14mm; }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    background:var(--offwhite);
+    line-height:1.6;
+    padding:24px;
+  }
+
+  .sheet{
+    max-width:780px;
+    margin:0 auto;
+  }
+
+  /* Druck-Button */
+  .no-print{
+    text-align:right;
+    margin-bottom:16px;
+  }
+  .print-btn{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+    background:var(--orange);
+    border:none;
+    border-radius:999px;
+    padding:10px 20px;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(248,114,34,.3);
+    transition:transform .15s ease;
+  }
+  .print-btn:hover{ transform:translateY(-1px); }
+
+  /* Kopf-Band */
+  .head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 22px;
+    margin-bottom:22px;
+  }
+  .head-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .head-left img.logo{ height:46px; width:auto; }
+  .head-title{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:25px;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  .head-title .sub{
+    display:block;
+    font-family:'Nunito', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--lavendel);
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .head img.mascot{ max-height:90px; width:auto; }
+
+  /* Intro */
+  .intro{
+    font-size:15px;
+    margin-bottom:26px;
+    padding:0 4px;
+  }
+  .intro strong{ color:var(--orange); }
+
+  /* Fragen */
+  .q{
+    page-break-inside:avoid;
+    break-inside:avoid;
+    margin-bottom:22px;
+  }
+  .q-label{
+    font-family:'Fredoka', sans-serif;
+    font-weight:500;
+    font-size:16px;
+    color:var(--ink);
+    margin-bottom:12px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .q-label .dot{
+    flex:none;
+    width:9px; height:9px;
+    margin-top:8px;
+    border-radius:50%;
+    background:var(--lavendel);
+  }
+  .lines .line{
+    height:0;
+    border-bottom:1.5px solid var(--line);
+    margin-top:22px;
+  }
+
+  /* Meilenstein-Box */
+  .milestones{
+    page-break-inside:avoid;
+    break-inside:avoid;
+    background:var(--lavendel);
+    border-radius:18px;
+    padding:24px 26px;
+    margin:30px 0 26px;
+    color:#fff;
+  }
+  .milestones h2{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:20px;
+    margin-bottom:8px;
+  }
+  .milestones .hint{
+    font-size:14px;
+    font-style:italic;
+    opacity:.95;
+    margin-bottom:18px;
+  }
+  .milestones .line{
+    height:0;
+    border-bottom:1.5px solid rgba(255,255,255,.55);
+    margin-top:24px;
+  }
+
+  /* Abschluss */
+  .closing{
+    font-family:'Fredoka', sans-serif;
+    font-weight:500;
+    font-size:21px;
+    color:var(--orange);
+    text-align:center;
+    line-height:1.3;
+    margin:34px 0 26px;
+    padding:0 10px;
+  }
+
+  /* Fuß */
+  .foot{
+    text-align:center;
+    font-size:11.5px;
+    color:#9a9388;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .no-print{ display:none !important; }
+    .head{ border-color:var(--line); }
+    .print-btn{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="no-print">
+    <button class="print-btn" onclick="window.print()">🖨️ Drucken / als PDF speichern</button>
+  </div>
+
+  <header class="head">
+    <div class="head-left">
+      <img class="logo" src="./img/logo-pippin.png" alt="Pippin Logo">
+      <div class="head-title">
+        Mein Windelfrei-Weg – ein Rückblick
+        <span class="sub">Reflexionsbogen · Modul 7</span>
+      </div>
+    </div>
+    <img class="mascot" src="./img/pippin-face.png" alt="Pippin">
+  </header>
+
+  <p class="intro">
+    Nimm dir <strong>10 Minuten nur für dich</strong>. Setz dich gemütlich hin, vielleicht mit einer Tasse Tee.
+    Es gibt hier keine richtigen Antworten — nur deine. Niemand bewertet, niemand vergleicht.
+    Spür einfach mal nach, wie weit ihr beide schon gekommen seid. 💛
+  </p>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Was hat sich seit dem Start verändert — bei meinem Kind?</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Und was hat sich bei <em>MIR</em> verändert?</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Mein schönster gemeinsamer Moment bisher:</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Was darf ich loslassen? (Druck, Erwartungen, Vergleiche …)</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Worauf bin ich stolz?</div>
+    <div class="lines"><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Was traue ich meinem Kind — und mir — inzwischen zu?</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="q">
+    <div class="q-label"><span class="dot"></span>Meine nächsten kleinen Schritte:</div>
+    <div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <section class="milestones">
+    <h2>⭐ Meine Meilensteine</h2>
+    <p class="hint">Ein Meilenstein ist nicht „trocken". Ein Meilenstein ist jeder Moment, in dem ihr euch verstanden habt.</p>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </section>
+
+  <p class="closing">
+    Du kannst dein Kind lesen.<br>Das konntest du immer schon.
+  </p>
+
+  <footer class="foot">
+    Pippin die Windelfreimaus · pippin-welt.de
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a898c8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pippin Kurs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<title>Pippin Windelfrei-Begleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lav:#a898c8; --lav-d:#8a7fa6; --org:#f87222; --off:#efede5; --cream:#f6f4ee;
+    --ink:#3a3340; --muted:#7d7688; --sage:#a3b9a3; --card:#ffffff;
+    --shadow:0 10px 30px rgba(120,100,150,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'Nunito',sans-serif;background:var(--off);color:var(--ink);
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden;}
+  h1,h2,h3,.f{font-family:'Fredoka',sans-serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+  a{color:inherit;}
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(239,237,229,.92);backdrop-filter:blur(8px);
+    padding:calc(env(safe-area-inset-top) + 12px) 0 12px;border-bottom:1px solid #e4e0d5;}
+  .hrow{display:flex;align-items:center;gap:12px;}
+  .hrow img{height:40px;width:auto;}
+  .hrow .t{font-family:'Fredoka';font-weight:600;font-size:19px;color:var(--ink);line-height:1;}
+  .hrow .t small{display:block;font-family:'Nunito';font-weight:700;font-size:12px;color:var(--lav-d);letter-spacing:.04em;margin-top:3px;}
+  .pbar{height:8px;background:#e5e0d4;border-radius:20px;margin-top:12px;overflow:hidden;}
+  .pbar > div{height:100%;background:linear-gradient(90deg,var(--lav),#c3b4df);width:0;border-radius:20px;transition:width .5s;}
+  .pmeta{font-size:12px;color:var(--muted);margin-top:6px;font-weight:700;}
+  /* Views */
+  .view{display:none;padding-top:18px;animation:fade .25s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  /* Cards */
+  .hero{background:linear-gradient(160deg,#efe8f7,#f6f4ee);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero h1{font-size:25px;font-weight:700;line-height:1.12;max-width:62%;}
+  .hero p{color:var(--muted);margin-top:8px;font-weight:600;font-size:15px;max-width:62%;}
+  .hero img{position:absolute;right:-4px;bottom:-10px;width:92px;filter:drop-shadow(0 8px 14px rgba(120,100,150,.25));}
+  .claim{font-family:'Fredoka';font-weight:500;font-size:13px;color:var(--lav-d);letter-spacing:.03em;margin:20px 2px 8px;text-transform:uppercase;}
+  /* Module accordion */
+  .mod{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
+  .mod > button{width:100%;border:0;background:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;text-align:left;}
+  .mnum{flex:0 0 44px;height:44px;border-radius:14px;background:#f1ecf9;color:var(--lav-d);font-family:'Fredoka';font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;}
+  .mod.bonus .mnum{background:#fdeee2;color:#c9652a;}
+  .mttl{flex:1;}
+  .mttl b{font-family:'Fredoka';font-weight:600;font-size:16px;display:block;line-height:1.15;}
+  .mttl span{font-size:12.5px;color:var(--muted);font-weight:700;}
+  .chev{color:var(--lav-d);font-size:20px;transition:transform .25s;}
+  .mod.open .chev{transform:rotate(90deg);}
+  .lessons{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .mod.open .lessons{max-height:900px;}
+  .mod.lockedmod{opacity:.9;}
+  .mod.lockedmod .mnum{background:#efeae1;color:#b8b0a2;}
+  .mod.lockedmod .chev{color:var(--org);font-weight:800;}
+  .les{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 20px;border-top:1px solid #f0ece2;cursor:pointer;}
+  .dot{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #d9d2e6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;transition:.2s;}
+  .les.done .dot{background:var(--sage);border-color:var(--sage);}
+  .les .lt{flex:1;font-size:14.5px;font-weight:600;}
+  .les .lc{font-size:11px;color:#b8b0a2;font-weight:700;}
+  .badge{display:inline-block;font-size:10px;font-weight:800;color:var(--org);background:#fdeee2;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.02em;}
+  /* Lesson detail */
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--lav-d);font-weight:800;font-size:14px;background:none;border:0;cursor:pointer;margin-bottom:14px;}
+  .video{aspect-ratio:16/9;background:linear-gradient(145deg,#2a2433,#43394f);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9e2f5;text-align:center;padding:20px;box-shadow:var(--shadow);}
+  .video .play{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;}
+  .video small{opacity:.8;font-weight:700;font-size:12.5px;margin-top:6px;}
+  .lbody{margin-top:18px;}
+  .lbody h2{font-size:22px;font-weight:700;line-height:1.15;}
+  .lbody .meta{color:var(--muted);font-weight:700;font-size:13px;margin:6px 0 14px;}
+  .lbody p{color:#5f5766;font-weight:600;line-height:1.55;font-size:15px;}
+  .dl{display:flex;align-items:center;gap:12px;background:#fdeee2;border-radius:16px;padding:14px 16px;margin-top:18px;text-decoration:none;font-weight:800;color:#c9652a;box-shadow:var(--shadow);}
+  .navrow{display:flex;gap:10px;margin-top:24px;}
+  .navrow button{flex:1;border:0;border-radius:16px;padding:14px;font-family:'Fredoka';font-weight:600;font-size:14px;cursor:pointer;}
+  .btn-done{background:var(--sage);color:#fff;}
+  .btn-done.is{background:#e6ece4;color:var(--sage);}
+  .btn-next{background:var(--lav);color:#fff;}
+  /* Maus */
+  .maus-head{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;}
+  .maus-head img{width:56px;}
+  .maus-head b{font-family:'Fredoka';font-weight:600;font-size:17px;display:block;}
+  .maus-head span{font-size:13px;color:var(--muted);font-weight:700;}
+  .frame-wrap{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#fff;height:70vh;min-height:460px;}
+  .frame-wrap iframe{width:100%;height:100%;border:0;}
+  /* Generic card */
+  .c{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px;}
+  .c h2{font-size:19px;font-weight:600;margin-bottom:6px;}
+  .c p{color:#5f5766;font-weight:600;line-height:1.55;font-size:14.5px;}
+  .step{display:flex;gap:14px;margin-top:16px;}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--lav);color:#fff;font-family:'Fredoka';font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .step div b{font-family:'Fredoka';font-size:15px;}
+  .step div p{margin-top:2px;font-size:13.5px;}
+  .pill{display:inline-block;background:#f1ecf9;color:var(--lav-d);font-weight:800;font-size:12px;padding:4px 12px;border-radius:20px;margin:2px 4px 2px 0;}
+  .installbtn{width:100%;border:0;background:var(--org);color:#fff;font-family:'Fredoka';font-weight:600;font-size:16px;padding:16px;border-radius:16px;margin-top:8px;cursor:pointer;box-shadow:0 12px 26px rgba(248,114,34,.32);}
+  .wb{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;font-weight:700;}
+  .wb .ic{width:36px;height:36px;border-radius:11px;background:#f1ecf9;display:flex;align-items:center;justify-content:center;font-size:18px;}
+  /* Bottom nav */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid #ece7db;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));}
+  nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-weight:800;font-size:11px;cursor:pointer;flex:1;padding:4px 0;}
+  nav button .i{font-size:21px;line-height:1;}
+  nav button.active{color:var(--lav-d);}
+  /* Onboarding */
+  #onboard{position:fixed;inset:0;z-index:100;background:linear-gradient(170deg,#efe8f7,#efede5);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;}
+  #onboard img{width:150px;margin-bottom:20px;filter:drop-shadow(0 12px 20px rgba(120,100,150,.28));}
+  #onboard h1{font-size:27px;font-weight:700;line-height:1.12;}
+  #onboard p{color:var(--muted);font-weight:600;margin:12px 0 22px;max-width:340px;}
+  #onboard input{width:100%;max-width:320px;border:2px solid #e0d8ee;border-radius:16px;padding:15px;font-family:'Nunito';font-weight:700;font-size:16px;text-align:center;background:#fff;color:var(--ink);}
+  #onboard input:focus{outline:none;border-color:var(--lav);}
+  #onboard button{width:100%;max-width:320px;margin-top:14px;border:0;background:var(--lav);color:#fff;font-family:'Fredoka';font-weight:600;font-size:17px;padding:15px;border-radius:16px;cursor:pointer;}
+  .hide{display:none!important;}
+  /* Tier chip in header */
+  .tier-chip{margin-left:auto;border:0;background:#f1ecf9;color:var(--lav-d);font-family:'Fredoka';font-weight:600;font-size:12px;padding:8px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  /* Locked lessons */
+  .les.locked{cursor:pointer;}
+  .les.locked .lt{filter:blur(3px);opacity:.55;user-select:none;}
+  .les.locked .dot{border-color:#e6ded1;color:#c9bfae;}
+  .les .lock{margin-left:6px;font-size:13px;}
+  /* Lead-magnet / free card */
+  .free-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fdeee2,#fff);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:16px 0 4px;text-decoration:none;color:var(--ink);}
+  .free-card .ic{width:42px;height:42px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:var(--shadow);}
+  .free-card b{font-family:'Fredoka';font-size:15px;display:block;}
+  .free-card span{font-size:12.5px;color:var(--muted);font-weight:700;}
+  /* Maus lock */
+  .lock-overlay{position:relative;}
+  .lock-veil{position:absolute;inset:0;z-index:5;border-radius:22px;background:rgba(58,51,64,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;color:#fff;}
+  .lock-veil b{font-family:'Fredoka';font-weight:600;font-size:20px;margin:10px 0 6px;}
+  .lock-veil p{font-weight:700;font-size:13.5px;opacity:.9;max-width:280px;}
+  .lock-veil button{margin-top:16px;border:0;background:var(--org);color:#fff;font-family:'Fredoka';font-weight:600;font-size:15px;padding:13px 26px;border-radius:16px;cursor:pointer;}
+  /* Treppe */
+  .tier{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px;border:2px solid transparent;position:relative;}
+  .tier.cur{border-color:var(--lav);}
+  .tier.hot{border-color:var(--org);}
+  .tier .tag{position:absolute;top:-11px;right:18px;font-size:11px;font-weight:800;color:#fff;padding:3px 12px;border-radius:20px;}
+  .tier.cur .tag{background:var(--lav);}
+  .tier.hot .tag{background:var(--org);}
+  .tier .th{display:flex;align-items:baseline;gap:8px;}
+  .tier .th b{font-family:'Fredoka';font-weight:600;font-size:19px;}
+  .tier .th .pr{margin-left:auto;font-family:'Fredoka';font-weight:600;font-size:18px;color:var(--lav-d);}
+  .tier ul{list-style:none;margin:12px 0 0;}
+  .tier li{font-weight:700;font-size:14px;color:#5f5766;padding:5px 0 5px 26px;position:relative;}
+  .tier li::before{content:'✓';position:absolute;left:0;color:var(--sage);font-weight:800;}
+  .tier li.off{color:#c3bcae;}
+  .tier li.off::before{content:'🔒';font-size:11px;}
+  .tier .cta{width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px;font-family:'Fredoka';font-weight:600;font-size:14px;cursor:pointer;background:var(--lav);color:#fff;}
+  .tier.cur .cta{background:#e6ece4;color:var(--sage);}
+  .demo-note{font-size:12px;color:var(--muted);font-weight:700;background:#f6f4ee;border-radius:14px;padding:12px 14px;margin-bottom:14px;text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- Onboarding -->
+<div id="onboard">
+  <img src="assets/pippin-front.png" alt="Pippin">
+  <h1>Willkommen bei<br>deiner Windelfrei-<br>Begleitung 🤍</h1>
+  <p>Schön, dass du da bist. Wie dürfen wir dich nennen?</p>
+  <input id="nameInput" type="text" placeholder="Dein Vorname" autocomplete="given-name">
+  <button onclick="finishOnboard()">Los geht's</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <img src="assets/logo.png" alt="Pippin">
+      <div class="t">Windelfrei-Begleitung<small id="greet">DEIN WEG, DEIN KIND ZU LESEN</small></div>
+      <button class="tier-chip" id="tierChip" onclick="show('treppe')">🔓 <span id="tierChipTxt">Gratis</span></button>
+    </div>
+    <div class="pbar"><div id="pbarFill"></div></div>
+    <div class="pmeta" id="pmeta">0 von 0 Lektionen</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KURS -->
+  <section id="v-kurs" class="view active">
+    <div class="hero">
+      <h1 id="heroHi">Schön, dass du da bist.</h1>
+      <p>Dein Kind lesen lernen — Schritt für Schritt, in eurem Tempo.</p>
+      <img src="assets/pippin-jump.png" alt="">
+    </div>
+    <div id="freeZone">
+      <a class="free-card" href="workbooks/signal-tagebuch.html" target="_blank" rel="noopener">
+        <span class="ic">🎁</span>
+        <span><b>Dein Gratis-Geschenk: Das Signal-Tagebuch</b><span>+ freie Info-Videos unten. Der Rest wartet auf dich, sobald du magst.</span></span>
+      </a>
+    </div>
+    <div class="claim">Deine Module</div>
+    <div id="modules"></div>
+  </section>
+
+  <!-- LEKTION -->
+  <section id="v-lesson" class="view">
+    <button class="back" onclick="show('kurs')">‹ Zurück zum Kurs</button>
+    <div class="video">
+      <div class="play">▶</div>
+      <b class="f" style="font-size:16px">Video folgt nach dem Dreh</b>
+      <small id="lesVideoNote">Hier läuft später dein Lektions-Video (16:9).</small>
+    </div>
+    <div class="lbody">
+      <h2 id="lesTitle"></h2>
+      <div class="meta" id="lesMeta"></div>
+      <p id="lesDesc"></p>
+      <a id="lesWb" class="dl hide" target="_blank" rel="noopener"><span>📄</span><span id="lesWbLabel"></span></a>
+      <div class="navrow">
+        <button class="btn-done" id="lesDone" onclick="toggleDone()">✓ Als erledigt markieren</button>
+        <button class="btn-next" id="lesNext" onclick="nextLesson()">Nächste ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAUS -->
+  <section id="v-maus" class="view">
+    <div class="maus-head">
+      <img src="assets/pippin-face.png" alt="">
+      <div><b>Deine KI-Mama-Maus 🐭</b><span>Deine tägliche Begleiterin — frag mich alles.</span></div>
+    </div>
+    <div class="frame-wrap lock-overlay">
+      <div class="lock-veil" id="mausLock">
+        <div style="font-size:34px">🐭🔒</div>
+        <b>Deine KI-Mama-Maus</b>
+        <p>Deine tägliche Begleiterin gibt's als monatliches Add-on — jederzeit dazu- oder abschaltbar.</p>
+        <button onclick="show('treppe')">Maus freischalten</button>
+      </div>
+      <iframe id="mausFrame" title="KI-Mama-Maus" loading="lazy"
+        src="https://pippin-ki-mama-maus.onrender.com"
+        allow="clipboard-write"></iframe>
+    </div>
+  </section>
+
+  <!-- MEIN WEG -->
+  <section id="v-weg" class="view">
+    <div class="c">
+      <h2 class="f">Dein Fortschritt</h2>
+      <div class="pbar" style="margin-top:12px"><div id="pbarFill2"></div></div>
+      <div class="pmeta" id="pmeta2" style="margin-top:8px"></div>
+      <p style="margin-top:12px">Kein Rennen. Jeder kleine Schritt zählt — genau wie beim Abhalten. 💛</p>
+    </div>
+    <div class="claim">Community</div>
+    <div id="communityCard"></div>
+    <div class="claim">Deine Arbeitshefte</div>
+    <div id="workbooks"></div>
+  </section>
+
+  <!-- ANLEITUNG -->
+  <section id="v-app" class="view">
+    <div class="c">
+      <h2 class="f">Diese App auf deinen Startbildschirm 📲</h2>
+      <p>Lade dir die Begleitung wie eine echte App auf dein Handy — mit einer Kachel auf dem Startbildschirm. Kein App-Store, keine Kosten, immer griffbereit (die Mama-Maus ist gleich mit drin).</p>
+      <button class="installbtn hide" id="installBtn" onclick="doInstall()">＋ Jetzt installieren</button>
+    </div>
+    <div class="c">
+      <h2 class="f" style="font-size:16px">iPhone / iPad (Safari)</h2>
+      <div class="step"><div class="n">1</div><div><b>Teilen-Symbol</b><p>Tippe unten in Safari auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>„Zum Home-Bildschirm"</b><p>Scrolle und wähle „Zum Home-Bildschirm".</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Hinzufügen</b><p>Oben rechts auf „Hinzufügen" — fertig, die Pippin-Kachel ist da. 🎉</p></div></div>
+    </div>
+    <div class="c">
+      <h2 class="f" style="font-size:16px">Android (Chrome)</h2>
+      <div class="step"><div class="n">1</div><div><b>Menü ⋮</b><p>Tippe oben rechts auf die drei Punkte.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>„App installieren"</b><p>Wähle „App installieren" bzw. „Zum Startbildschirm zufügen".</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Bestätigen</b><p>Bestätigen — die Kachel liegt auf deinem Startbildschirm. 🎉</p></div></div>
+    </div>
+  </section>
+
+  <!-- PRODUKTTREPPE / FREISCHALTEN -->
+  <section id="v-treppe" class="view">
+    <button class="back" onclick="show('kurs')">‹ Zurück</button>
+    <h2 class="f" style="font-size:24px">Dein Weg mit Pippin</h2>
+    <p style="color:var(--muted);font-weight:600;margin:6px 0 16px">Hol dir den Kurs — und schalt dir Mama-Maus &amp; Community dazu, wann du magst. Monatlich, jederzeit kündbar.</p>
+    <div class="demo-note">👀 Vorschau-Modus: Ein Tipp auf „kaufen/dazu holen" schaltet die Stufe hier frei (zum Ansehen). Live führen die Buttons zum Checkout.</div>
+    <div id="tiers"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-t="kurs" class="active" onclick="show('kurs')"><span class="i">📚</span>Kurs</button>
+  <button data-t="maus" onclick="show('maus')"><span class="i">🐭</span>Mama-Maus</button>
+  <button data-t="weg" onclick="show('weg')"><span class="i">🌱</span>Mein Weg</button>
+  <button data-t="app" onclick="show('app')"><span class="i">📲</span>App</button>
+</nav>
+
+<script>
+/* ---------- Curriculum ---------- */
+const WB = {
+  'signal':['workbooks/signal-tagebuch.html','Signal-Tagebuch (PDF/Druck)'],
+  'ausstattung':['workbooks/ausstattungs-checkliste.html','Ausstattungs-Checkliste'],
+  '7tage':['workbooks/7-tage-einstiegsplan.html','7-Tage-Einstiegsplan'],
+  'reflex':['workbooks/reflexionsbogen.html','Mein-Windelfrei-Weg Reflexionsbogen'],
+  'mythen':['workbooks/mythen-spickzettel.html','Mythen-Spickzettel fürs Umfeld']
+};
+const MODULES = [
+ {n:'0',t:'Willkommen & Haltung',s:'Onboarding',l:[
+   ['0.1','Herzlich willkommen — wer ich bin & warum Pippin'],
+   ['0.2','Was Windelfrei wirklich ist (und was nicht)'],
+   ['0.3','Die Pippin-Haltung: undogmatisch & ohne Perfektionsdruck'],
+   ['0.4','So holst du das Beste aus Kurs + KI-Maus + Community']]},
+ {n:'1',t:'Windelfrei verstehen',s:'Fundament',l:[
+   ['1.1','Die 3 größten Mythen über Windelfrei'],
+   ['1.2','Windelfrei ≠ Trockenwerden: der entscheidende Unterschied'],
+   ['1.3','Warum Babys von Geburt an kommunizieren'],
+   ['1.4','Was im Körper deines Kindes passiert (sanft erklärt)'],
+   ['1.5','Ab wann kann man starten?'],
+   ['1.6','Was Windelfrei dir & deinem Kind schenkt']]},
+ {n:'2',t:'Signale & Körperwahrnehmung',s:'Das Herzstück',l:[
+   ['2.1','Die 4 Signalwege: Zeit, Intuition, Signale, Situationen'],
+   ['2.2','Ausscheidungssignale lesen lernen (konkret)'],
+   ['2.3','Dein Bauchgefühl als Werkzeug'],
+   ['2.4','Das Signal-Tagebuch: einen Tag bewusst beobachten','signal'],
+   ['2.5','Wenn du (noch) keine Signale siehst — das ist normal'],
+   ['2.6','Übung: deine ersten Beobachtungen']]},
+ {n:'3',t:'Der Start: Abhalten lernen',s:'Praxis-Basis',l:[
+   ['3.1','Was du wirklich brauchst (minimalistisch)','ausstattung'],
+   ['3.2','Die Abhalte-Positionen (Schritt für Schritt)'],
+   ['3.3','Das Signal-Geräusch konditionieren („psss")'],
+   ['3.4','Dein allererstes Abhalten'],
+   ['3.5','Die besten Zeitfenster (nach Schlaf, nach Mahlzeit …)'],
+   ['3.6',"Wenn's nicht klappt: entspannt bleiben"],
+   ['3.7','Die ersten 7 Tage — dein sanfter Einstiegsplan','7tage']]},
+ {n:'4',t:'Alltag & Praxis',s:'Hemmschwelle senken',l:[
+   ['4.1','Windelfrei unterwegs'],
+   ['4.2','Abhalten nachts — was realistisch geht'],
+   ['4.3','Die Hybridwindel clever nutzen (Pause & Backup)'],
+   ['4.4','Windelfrei & Kita / Fremdbetreuung'],
+   ['4.5','Windelfrei mit mehreren Kindern'],
+   ['4.6','Reisen & Urlaub'],
+   ['4.7','Kleidung & Praktisches']]},
+ {n:'5',t:'Bindung & Nervensystem',s:'Die Pippin-Tiefe',l:[
+   ['5.1','Was Ausscheiden mit Bindung zu tun hat'],
+   ['5.2','Co-Regulation: dein ruhiges Nervensystem trägt'],
+   ['5.3','Wenn dein Baby weint — es ist kein Versagen'],
+   ['5.4','Pausen & Rückschritte als Beziehung verstehen'],
+   ['5.5','Dein eigener Stress & Perfektionsdruck'],
+   ['5.6','Vertrauen statt Kontrolle']]},
+ {n:'6',t:'Phasen & Hürden',s:'Dranbleiben',l:[
+   ['6.1','Entwicklungsschübe & „Abhalte-Streiks"'],
+   ['6.2','Autonomie & Trotzphase'],
+   ['6.3','Der Übergang zum Trockenwerden'],
+   ['6.4','Rückschritte einordnen (Umzug, Geschwister, Krankheit)'],
+   ['6.5','Wenn das Umfeld skeptisch ist'],
+   ['6.6','Wann pausieren — und wie wieder einsteigen'],
+   ['6.7','Die häufigsten Fehler & wie du sie vermeidest']]},
+ {n:'7',t:'Dranbleiben & dein Weg weiter',s:'Abschluss',l:[
+   ['7.1','Deine Windelfrei-Routine festigen'],
+   ['7.2','Meilensteine feiern (undogmatisch)'],
+   ['7.3','Deine tägliche Begleitung: KI-Mama-Maus & Community'],
+   ['7.4','Abschluss: du kannst dein Kind lesen','reflex']]},
+ {n:'B1',t:'Bonus: Neugeborene abhalten',s:'0–3 Monate',b:1,l:[
+   ['B1.1','Warum so früh? (und warum es leichter ist als gedacht)'],
+   ['B1.2','Abhalten mit dem Neugeborenen — sanft & sicher'],
+   ['B1.3','Wochenbett & Windelfrei: realistisch & liebevoll']]},
+ {n:'B2',t:'Bonus: Später Einstieg',s:'ab ~12 Monaten',b:1,l:[
+   ['B2.1','Nie zu spät: Windelfrei mit dem mobilen Kind'],
+   ['B2.2','Kommunikation statt Konditionierung beim Kleinkind'],
+   ['B2.3','Vom Abhalten zum selbstständigen Töpfchengang']]},
+ {n:'B3',t:'Bonus: Berufstätige & wenig Zeit',s:'Teilzeit-Windelfrei',b:1,l:[
+   ['B3.1','Teilzeit-Windelfrei: es muss nicht 100 % sein'],
+   ['B3.2','Windelfrei & Betreuung abstimmen'],
+   ['B3.3','Realistische Routinen für volle Tage']]},
+ {n:'B4',t:'Bonus: Partner & Familie',s:'ins Boot holen',b:1,l:[
+   ['B4.1','Den Partner einbeziehen (ohne Überzeugungsdruck)'],
+   ['B4.2','Mit Skepsis von Großeltern & Umfeld umgehen','mythen'],
+   ['B4.3','Windelfrei als Familienprojekt']]}
+];
+/* flatten */
+const FLAT=[];
+MODULES.forEach((m,mi)=>m.l.forEach((l,li)=>FLAT.push({id:l[0],t:l[1],wb:l[2],mi,li,mod:m})));
+const TOTAL=FLAT.length;
+
+/* ---------- State ---------- */
+const store={
+  get done(){try{return JSON.parse(localStorage.getItem('pippin_done')||'[]')}catch(e){return[]}},
+  set done(v){localStorage.setItem('pippin_done',JSON.stringify(v))},
+  get name(){return localStorage.getItem('pippin_name')||''},
+  set name(v){localStorage.setItem('pippin_name',v)}
+};
+let current=null;
+const isDone=id=>store.done.includes(id);
+
+/* ---------- Zugang: Kurs (einmalig) + Add-ons (monatlich) ---------- */
+const PRICES={kurs:'147 €',maus:'12,90 €/Monat',community:'9,90 €/Monat',combo:'19,90 €/Monat'};
+// ⬇️ CopeCart-Checkout-Links hier einsetzen (Anne):
+const CHECKOUT={kurs:'#',maus:'#',community:'#',combo:'#'};
+const acc={
+  get kurs(){return localStorage.getItem('pippin_kurs')==='1';},      set kurs(v){localStorage.setItem('pippin_kurs',v?'1':'0');},
+  get maus(){return localStorage.getItem('pippin_maus')==='1';},      set maus(v){localStorage.setItem('pippin_maus',v?'1':'0');},
+  get community(){return localStorage.getItem('pippin_community')==='1';}, set community(v){localStorage.setItem('pippin_community',v?'1':'0');}
+};
+function toggleAccess(k){acc[k]=!acc[k];applyAccess();renderModules();renderShop();}
+const isFreeModule=mi=>mi===0;                 // Modul 0 = Gratis-Vorschau (Willkommen)
+function moduleLocked(mi){return !acc.kurs && !isFreeModule(mi);}
+
+/* ---------- Render ---------- */
+function renderModules(){
+  const wrap=document.getElementById('modules');wrap.innerHTML='';
+  MODULES.forEach((m,mi)=>{
+    const locked=moduleLocked(mi);
+    const doneCount=m.l.filter(l=>isDone(l[0])).length;
+    const el=document.createElement('div');
+    el.className='mod'+(m.b?' bonus':'')+(locked?' lockedmod':'')+((!locked&&mi===0)?' open':'');
+    if(locked){
+      el.innerHTML=`<button onclick="show('treppe')">
+          <div class="mnum">🔒</div>
+          <div class="mttl"><b>${m.t}</b><span>${m.s} · ${m.l.length} Lektionen</span></div>
+          <div class="chev" style="transform:none;font-size:14px">freischalten ›</div></button>`;
+    }else{
+      el.innerHTML=`<button onclick="this.parentNode.classList.toggle('open')">
+          <div class="mnum">${m.n}</div>
+          <div class="mttl"><b>${m.t}</b><span>${m.s} · ${doneCount}/${m.l.length}</span></div>
+          <div class="chev">›</div></button>
+        <div class="lessons">${m.l.map((l,li)=>`
+          <div class="les${isDone(l[0])?' done':''}" onclick="openLesson(${mi},${li})">
+            <div class="dot">✓</div>
+            <div class="lt">${l[1]}${l[2]?'<span class="badge">Arbeitsheft</span>':''}</div>
+            <div class="lc">${l[0]}</div>
+          </div>`).join('')}</div>`;
+    }
+    wrap.appendChild(el);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const d=store.done.filter(id=>FLAT.some(f=>f.id===id)).length;
+  const pct=TOTAL?Math.round(d/TOTAL*100):0;
+  ['pbarFill','pbarFill2'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.width=pct+'%';});
+  const txt=`${d} von ${TOTAL} Lektionen · ${pct}%`;
+  document.getElementById('pmeta').textContent=txt;
+  const p2=document.getElementById('pmeta2');if(p2)p2.textContent=txt;
+}
+function openLesson(mi,li){
+  const m=MODULES[mi],l=m.l[li];
+  if(moduleLocked(mi)){show('treppe');return;}
+  current={mi,li,id:l[0]};
+  document.getElementById('lesTitle').textContent=l[1];
+  document.getElementById('lesMeta').textContent=`Modul ${m.n} · Lektion ${l[0]} — ${m.t}`;
+  document.getElementById('lesDesc').textContent=lessonIntro(m,l);
+  const wb=document.getElementById('lesWb');
+  if(l[2]&&WB[l[2]]){wb.href=WB[l[2]][0];document.getElementById('lesWbLabel').textContent='Arbeitsheft: '+WB[l[2]][1];wb.classList.remove('hide');}
+  else wb.classList.add('hide');
+  syncDoneBtn();
+  show('lesson');window.scrollTo(0,0);
+}
+function lessonIntro(m,l){
+  return `In dieser Lektion begleite ich dich durch „${l[1]}". `+
+    `Alles im Pippin-Sinn: warm, undogmatisch, ohne Perfektionsdruck — es geht darum, dein Kind zu lesen, nicht es zu drillen. `+
+    `Das Video folgt nach dem Dreh; die Struktur deines Kurses steht bereits.`;
+}
+function syncDoneBtn(){
+  const b=document.getElementById('lesDone');
+  if(current&&isDone(current.id)){b.classList.add('is');b.textContent='✓ Erledigt';}
+  else{b.classList.remove('is');b.textContent='✓ Als erledigt markieren';}
+}
+function toggleDone(){
+  if(!current)return;const d=store.done;const i=d.indexOf(current.id);
+  if(i>=0)d.splice(i,1);else d.push(current.id);
+  store.done=d;syncDoneBtn();renderModules();updateWorkbooks();
+}
+function nextLesson(){
+  if(!current)return;const idx=FLAT.findIndex(f=>f.id===current.id);
+  if(idx<FLAT.length-1){const n=FLAT[idx+1];openLesson(n.mi,n.li);}else show('kurs');
+}
+function updateWorkbooks(){
+  const w=document.getElementById('workbooks');
+  w.innerHTML=Object.values(WB).map(([href,label])=>`
+    <a class="wb" href="${href}" target="_blank" rel="noopener"><span class="ic">📄</span><span>${label}</span></a>`).join('');
+}
+
+/* ---------- Zugang anwenden ---------- */
+function applyAccess(){
+  const parts=[];if(acc.kurs)parts.push('Kurs');if(acc.maus)parts.push('Maus');if(acc.community)parts.push('Community');
+  document.getElementById('tierChipTxt').textContent = parts.length?parts.join(' + '):'Gratis';
+  document.getElementById('tierChip').firstChild.textContent = acc.kurs?'🔓 ':'🔒 ';
+  document.getElementById('mausLock').style.display = acc.maus?'none':'flex';
+  document.getElementById('freeZone').style.display = acc.kurs?'none':'block';
+  renderCommunity();
+}
+function renderCommunity(){
+  const el=document.getElementById('communityCard');
+  if(acc.community){
+    el.innerHTML=`<a class="wb" href="#" onclick="alert('Community öffnet sich hier (später verlinkt).');return false;"><span class="ic">👥</span><span>Community — du bist dabei ✓</span></a>`;
+  }else{
+    el.innerHTML=`<div class="wb" style="cursor:pointer;opacity:.8" onclick="show('treppe')"><span class="ic">🔒</span><span>Community — als Add-on freischalten (${PRICES.community})</span></div>`;
+  }
+}
+/* ---------- Shop: Kurs + Add-ons ---------- */
+function renderShop(){
+  const el=document.getElementById('tiers');
+  const card=(o)=>`<div class="tier${o.hot?' hot':''}${o.owned?' cur':''}">${o.owned?'<span class="tag">✓ Freigeschaltet</span>':(o.hot?'<span class="tag">Beliebt</span>':'')}
+     <div class="th"><b>${o.name}</b><span class="pr">${o.price}</span></div>
+     <ul>${o.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+     ${o.owned?`<button class="cta">Freigeschaltet ✓</button>`:`<button class="cta" onclick="buy('${o.key}')">${o.btn}</button>`}</div>`;
+  el.innerHTML=[
+    card({key:'kurs',name:'Der Kurs',price:PRICES.kurs+' · einmalig',owned:acc.kurs,
+      perks:['Kompletter Windelfrei-Kurs (8 Module + Bonus · 59 Lektionen)','Alle Arbeitshefte','Lebenslanger Zugang'],btn:'Kurs kaufen'}),
+    card({key:'combo',name:'Mama-Maus + Community',price:PRICES.combo,hot:true,owned:acc.maus&&acc.community,
+      perks:['🐭 KI-Mama-Maus — deine 24/7-Begleiterin','👥 Community + Live-Q&A','Monatlich · jederzeit kündbar'],btn:'Dazu holen (Vorteilspreis)'}),
+    card({key:'maus',name:'Nur Mama-Maus',price:PRICES.maus,owned:acc.maus,
+      perks:['🐭 KI-Mama-Maus — täglich, wann immer eine Frage kommt'],btn:'Maus dazu holen'}),
+    card({key:'community',name:'Nur Community',price:PRICES.community,owned:acc.community,
+      perks:['👥 Austausch mit anderen Eltern','📞 Live-Q&A'],btn:'Community dazu holen'})
+  ].join('');
+}
+function buy(key){
+  if(CHECKOUT[key] && CHECKOUT[key]!=='#'){location.href=CHECKOUT[key];return;} // live: CopeCart
+  if(key==='kurs')acc.kurs=true;                    // Vorschau: schaltet frei
+  else if(key==='combo'){acc.maus=true;acc.community=true;}
+  else if(key==='maus')acc.maus=true;
+  else if(key==='community')acc.community=true;
+  applyAccess();renderModules();renderShop();
+}
+
+/* ---------- Nav ---------- */
+function show(t){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+t).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  if(['kurs','maus','weg','app'].includes(t))window.scrollTo(0,0);
+}
+
+/* ---------- Onboarding ---------- */
+function finishOnboard(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(n)store.name=n;
+  document.getElementById('onboard').classList.add('hide');
+  applyName();
+}
+function applyName(){
+  const n=store.name;
+  if(n){
+    document.getElementById('greet').textContent=('HALLO '+n+' 🤍').toUpperCase();
+    document.getElementById('heroHi').textContent=`Schön, dass du da bist, ${n}.`;
+  }
+}
+
+/* ---------- Install prompt ---------- */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBtn').classList.remove('hide');});
+function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;
+  document.getElementById('installBtn').classList.add('hide');}}
+
+/* ---------- Init ---------- */
+renderModules();updateWorkbooks();applyName();applyAccess();renderShop();
+if(store.name)document.getElementById('onboard').classList.add('hide');
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

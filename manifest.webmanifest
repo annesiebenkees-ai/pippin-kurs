@@ -1,0 +1,18 @@
+{
+  "name": "Pippin Windelfrei-Begleitung",
+  "short_name": "Pippin Kurs",
+  "description": "Dein Windelfrei-Kurs + die KI-Mama-Maus — dein Weg, dein Kind zu lesen.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efede5",
+  "theme_color": "#a898c8",
+  "lang": "de",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

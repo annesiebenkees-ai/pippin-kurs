@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Signal-Tagebuch · Pippin die Windelfreimaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --offwhite:#efede5;
+    --card:#ffffff;
+    --lavendel:#a898c8;
+    --orange:#f87222;
+    --ink:#3a3340;
+    --line:#d9d2c4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--offwhite);
+    color:var(--ink);
+    font-family:'Nunito',system-ui,sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    max-width:780px;
+    margin:0 auto;
+    padding:24px 22px 40px;
+  }
+
+  /* Kopf-Band */
+  .head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .head-left{display:flex;align-items:center;gap:16px;min-width:0;}
+  .head-left img.logo{height:46px;width:auto;flex:0 0 auto;}
+  .head-titles h1{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0;
+    color:var(--ink);
+    line-height:1.1;
+  }
+  .head-titles .kicker{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:12px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    color:var(--lavendel);
+    margin:0 0 2px;
+  }
+  .head img.deco{
+    max-height:90px;
+    width:auto;
+    flex:0 0 auto;
+  }
+
+  /* Intro */
+  .intro{
+    margin:18px 2px 6px;
+    font-size:14.5px;
+  }
+  .intro strong{color:var(--orange);}
+  .intro .lead{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:15.5px;
+    color:var(--ink);
+  }
+
+  /* Tabelle */
+  table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  thead th{
+    background:var(--lavendel);
+    color:#fff;
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:12px;
+    text-align:left;
+    padding:9px 9px;
+    line-height:1.2;
+    vertical-align:top;
+  }
+  tbody td{
+    border-top:1px solid var(--line);
+    padding:0;
+    vertical-align:top;
+    height:42px;
+  }
+  tbody td .cell{
+    display:block;
+    padding:6px 9px;
+    min-height:42px;
+    font-size:13px;
+  }
+  tbody tr{page-break-inside:avoid;}
+  /* leichte Trennung der Spalten */
+  tbody td + td, thead th + th{border-left:1px solid var(--line);}
+  /* Spaltenbreiten */
+  col.c-time{width:11%;}
+  col.c-sit{width:21%;}
+  col.c-obs{width:25%;}
+  col.c-result{width:23%;}
+  col.c-feel{width:20%;}
+
+  /* Beispielzeile */
+  tr.example td{background:#f6f4ef;}
+  tr.example .cell{color:#8a8290;font-style:italic;font-size:12.5px;}
+  .ex-tag{
+    display:inline-block;
+    font-family:'Fredoka',sans-serif;
+    font-style:normal;
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--lavendel);
+    border-radius:999px;
+    padding:1px 8px;
+    margin-bottom:3px;
+  }
+
+  /* Freitext-Feld */
+  .freetext{
+    margin-top:20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 18px 18px;
+    page-break-inside:avoid;
+  }
+  .freetext h3{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:15px;
+    margin:0 0 12px;
+    color:var(--ink);
+  }
+  .lines .line{
+    border-bottom:1px solid var(--line);
+    height:26px;
+  }
+
+  /* Tipp-Box */
+  .tip{
+    margin-top:20px;
+    background:var(--lavendel);
+    color:#fff;
+    border-radius:16px;
+    padding:14px 18px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    page-break-inside:avoid;
+  }
+  .tip .bulb{font-size:22px;line-height:1;flex:0 0 auto;}
+  .tip p{margin:0;font-size:13.5px;}
+  .tip strong{font-family:'Fredoka',sans-serif;font-weight:500;}
+
+  /* Fuß */
+  .foot{
+    margin-top:26px;
+    text-align:center;
+    font-size:11px;
+    color:var(--lavendel);
+  }
+  .foot .ink{color:var(--ink);}
+
+  /* Drucken-Button */
+  .printbtn{
+    position:fixed;
+    top:14px;
+    right:14px;
+    z-index:50;
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:13px;
+    color:#fff;
+    background:var(--orange);
+    border:none;
+    border-radius:999px;
+    padding:10px 16px;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(248,114,34,.35);
+  }
+  .printbtn:hover{filter:brightness(1.05);}
+
+  @page{ size:A4; margin:14mm; }
+  @media print{
+    body{background:#fff;}
+    .page{max-width:100%;padding:0;}
+    .no-print{display:none !important;}
+    .head,table,.freetext,.tip{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<button class="printbtn no-print" onclick="window.print()">🖨️ Drucken / als PDF speichern</button>
+
+<div class="page">
+
+  <header class="head">
+    <div class="head-left">
+      <img class="logo" src="./img/logo-pippin.png" alt="Pippin die Windelfreimaus">
+      <div class="head-titles">
+        <p class="kicker">Modul 2.4 · Windelfrei-Kurs</p>
+        <h1>Mein Signal-Tagebuch</h1>
+      </div>
+    </div>
+    <img class="deco" src="./img/pippin-sit.png" alt="">
+  </header>
+
+  <section class="intro">
+    <p class="lead">Hier geht es nur ums <strong>Beobachten</strong> &ndash; nicht darum, Erfolge zu sammeln.</p>
+    <p>Du musst nichts &bdquo;richtig&ldquo; machen und nichts beweisen. Dein einziger Auftrag: ab und zu kurz hinschauen, was dein Kind dir zeigt. <strong>Eine Beobachtung am Tag reicht völlig.</strong> Es gibt kein richtig oder falsch &ndash; jede Zeile, die du ausfüllst, ist schon ein kleines Geschenk an dich und dein Kind. Lass die Tabelle ruhig mal leer. Sie wartet geduldig.</p>
+  </section>
+
+  <table>
+    <colgroup>
+      <col class="c-time">
+      <col class="c-sit">
+      <col class="c-obs">
+      <col class="c-result">
+      <col class="c-feel">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Uhrzeit</th>
+        <th>Situation<br><span style="font-weight:400;font-size:10px;opacity:.9;">z.&nbsp;B. nach dem Aufwachen, nach dem Essen, beim Spielen</span></th>
+        <th>Was hast du beobachtet?<br><span style="font-weight:400;font-size:10px;opacity:.9;">Mimik, Geräusch, Unruhe, Innehalten &hellip;</span></th>
+        <th>Was ist passiert?<br><span style="font-weight:400;font-size:10px;opacity:.9;">Pipi / Groß / nichts / Backup-Windel</span></th>
+        <th>Mein Bauchgefühl</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="example">
+        <td><span class="cell"><span class="ex-tag">Beispiel</span><br>7:40</span></td>
+        <td><span class="cell">direkt nach dem Aufwachen</span></td>
+        <td><span class="cell">wird ganz still, schaut kurz ins Leere, drückt den Po durch</span></td>
+        <td><span class="cell">Pipi in die Backup-Windel</span></td>
+        <td><span class="cell">&bdquo;Aha &ndash; morgens kommt das ziemlich verlässlich&ldquo;</span></td>
+      </tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+      <tr><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td><td><span class="cell"></span></td></tr>
+    </tbody>
+  </table>
+
+  <section class="freetext">
+    <h3>Was mir heute aufgefallen ist:</h3>
+    <div class="lines">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <aside class="tip">
+    <span class="bulb">💡</span>
+    <p><strong>Tipp:</strong> Such dir EINE Tageszeit, in der du besonders genau hinschaust &ndash; z.&nbsp;B. direkt nach dem Aufwachen. Da sind die Signale am klarsten.</p>
+  </aside>
+
+  <footer class="foot">
+    <span class="ink">Pippin die Windelfreimaus</span> &middot; pippin-welt.de
+  </footer>
+
+</div>
+</body>
+</html>

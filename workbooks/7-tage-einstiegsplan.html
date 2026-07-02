@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Tage-Einstiegsplan · Pippin die Windelfreimaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --offwhite:#efede5;
+    --card:#ffffff;
+    --lavendel:#a898c8;
+    --orange:#f87222;
+    --ink:#3a3340;
+    --line:#d9d2c4;
+  }
+  @page{ size:A4; margin:14mm; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    background:var(--offwhite);
+    line-height:1.5;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    max-width:760px;
+    margin:0 auto;
+    padding:28px 30px 40px;
+  }
+
+  /* Kopf-Band */
+  .header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .header .logo{ height:46px; width:auto; flex:0 0 auto; }
+  .header .titlewrap{ flex:1 1 auto; }
+  .header h1{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--ink);
+    line-height:1.1;
+  }
+  .header h1 .accent{ color:var(--orange); }
+  .header .sub{
+    font-size:13px;
+    color:var(--lavendel);
+    font-weight:700;
+    margin-top:3px;
+  }
+  .header .mascot{ max-height:90px; width:auto; flex:0 0 auto; opacity:.95; }
+
+  /* Drucken-Button */
+  .toolbar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:14px;
+  }
+  .print-btn{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:14px;
+    color:#fff;
+    background:var(--orange);
+    border:none;
+    border-radius:999px;
+    padding:9px 18px;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(248,114,34,.3);
+  }
+  .print-btn:hover{ filter:brightness(.96); }
+
+  /* Intro */
+  .intro{
+    margin:18px 2px 22px;
+    text-align:center;
+  }
+  .intro .lead{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:18px;
+    color:var(--lavendel);
+  }
+  .intro .motto{
+    font-size:14px;
+    font-style:italic;
+    color:var(--ink);
+    margin-top:6px;
+  }
+
+  /* Tages-Karten */
+  .days{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+  .day{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:6px solid var(--lavendel);
+    border-radius:14px;
+    padding:13px 16px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .day .num{
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1;
+    color:var(--orange);
+    flex:0 0 auto;
+    width:46px;
+    text-align:center;
+    padding-top:2px;
+  }
+  .day .num small{
+    display:block;
+    font-size:10px;
+    font-weight:600;
+    color:var(--lavendel);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:2px;
+  }
+  .day .body{ flex:1 1 auto; }
+  .day .focus{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .day .text{
+    font-size:13px;
+    color:var(--ink);
+    margin-bottom:9px;
+  }
+  .day .fill{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+  }
+  .day .check{
+    font-size:18px;
+    color:var(--lavendel);
+    flex:0 0 auto;
+    line-height:1.3;
+  }
+  .day .note{
+    flex:1 1 auto;
+  }
+  .day .note span{
+    font-size:11px;
+    font-weight:700;
+    color:var(--lavendel);
+    display:block;
+  }
+  .day .note .line{
+    border-bottom:1px dotted var(--line);
+    height:16px;
+    margin-top:2px;
+  }
+
+  /* Abschluss-Box */
+  .closing{
+    margin-top:18px;
+    background:var(--orange);
+    color:#fff;
+    border-radius:16px;
+    padding:18px 22px;
+    text-align:center;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .closing .heart{ font-size:20px; }
+  .closing p{
+    font-family:'Fredoka',sans-serif;
+    font-weight:500;
+    font-size:16px;
+    line-height:1.4;
+    margin-top:4px;
+  }
+
+  /* Fuß */
+  .footer{
+    text-align:center;
+    font-size:11px;
+    color:var(--lavendel);
+    margin-top:22px;
+    font-weight:600;
+  }
+
+  @media print{
+    body{ background:#fff; }
+    .page{ padding:0; max-width:100%; }
+    .no-print{ display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="toolbar no-print">
+    <button class="print-btn" onclick="window.print()">🖨️ Drucken / als PDF speichern</button>
+  </div>
+
+  <div class="header">
+    <img class="logo" src="./img/logo-pippin.png" alt="Pippin Logo">
+    <div class="titlewrap">
+      <h1>Dein <span class="accent">7-Tage-Einstiegsplan</span></h1>
+      <div class="sub">Windelfrei-Kurs · Modul 3.7 · Ganz sanft starten</div>
+    </div>
+    <img class="mascot" src="./img/pippin-sit.png" alt="Pippin">
+  </div>
+
+  <div class="intro">
+    <div class="lead">Deine ersten 7 Tage – ganz sanft</div>
+    <div class="motto">„Dieser Plan ist eine Einladung, kein Stundenplan."</div>
+  </div>
+
+  <div class="days">
+
+    <div class="day">
+      <div class="num"><small>Tag</small>1</div>
+      <div class="body">
+        <div class="focus">Nur beobachten</div>
+        <div class="text">Heute nichts „machen". Schau einfach hin: Wann wird dein Kind unruhig, was tut es kurz bevor etwas kommt?</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>2</div>
+      <div class="body">
+        <div class="focus">Ein erstes Zeitfenster</div>
+        <div class="text">Halte einmal nach dem Aufwachen ab (Waschbecken/Töpfchen). Klappt's nicht? Auch gut.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>3</div>
+      <div class="body">
+        <div class="focus">Das Signal-Geräusch</div>
+        <div class="text">Beim Abhalten sanft „psss" sagen. Mehr nicht.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>4</div>
+      <div class="body">
+        <div class="focus">Ein zweites Zeitfenster</div>
+        <div class="text">Z.B. nach einer Mahlzeit. Du baust langsam Routine auf.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>5</div>
+      <div class="body">
+        <div class="focus">Flexibel bleiben</div>
+        <div class="text">Probier es einmal unterwegs oder zu einer anderen Zeit. Backup-Windel ist völlig okay.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>6</div>
+      <div class="body">
+        <div class="focus">Pause erlaubt</div>
+        <div class="text">Wenn ein Tag anstrengend ist: einfach Windel, kein schlechtes Gewissen. Das gehört dazu.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="num"><small>Tag</small>7</div>
+      <div class="body">
+        <div class="focus">Dein Rhythmus</div>
+        <div class="text">Schau zurück: Was hat sich gut angefühlt? Daraus wird euer eigener Weg.</div>
+        <div class="fill">
+          <div class="check">☐</div>
+          <div class="note"><span>Mir ist aufgefallen:</span><div class="line"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="closing">
+    <div class="heart">🧡</div>
+    <p>Egal wie diese Woche lief — du hast angefangen, deinem Kind zuzuhören. Das ist alles, worum es geht.</p>
+  </div>
+
+  <div class="footer">Pippin die Windelfreimaus · pippin-welt.de</div>
+
+</div>
+</body>
+</html>
