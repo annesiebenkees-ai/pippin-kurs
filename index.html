@@ -185,10 +185,16 @@
       <img src="assets/pippin-jump.png" alt="">
     </div>
     <div id="freeZone">
+      <div class="claim" style="margin-top:20px">🎁 Deine Geschenke — schon jetzt für dich</div>
+      <a class="free-card" href="geschenke/windelfrei-starthilfe.pdf" target="_blank" rel="noopener">
+        <span class="ic">📖</span><span><b>Windelfrei-Starthilfe (9 Seiten)</b><span>Dein sanfter Einstieg — dein Baby wirklich lesen lernen.</span></span></a>
+      <a class="free-card" href="geschenke/4-signalwege.html" target="_blank" rel="noopener">
+        <span class="ic">🧭</span><span><b>Die 4 Signalwege</b><span>Woran du erkennst, wann dein Baby „muss".</span></span></a>
       <a class="free-card" href="workbooks/signal-tagebuch.html" target="_blank" rel="noopener">
-        <span class="ic">🎁</span>
-        <span><b>Dein Gratis-Geschenk: Das Signal-Tagebuch</b><span>+ freie Info-Videos unten. Der Rest wartet auf dich, sobald du magst.</span></span>
-      </a>
+        <span class="ic">📓</span><span><b>Das Signal-Tagebuch</b><span>Beobachte einen Tag bewusst — dein erstes Werkzeug.</span></span></a>
+      <a class="free-card" href="workbooks/mythen-spickzettel.html" target="_blank" rel="noopener">
+        <span class="ic">💬</span><span><b>Mythen-Spickzettel fürs Umfeld</b><span>Für alle, die skeptisch fragen.</span></span></a>
+      <p style="font-size:13.5px;color:var(--muted);font-weight:700;margin:8px 4px 0">Und dein kompletter <b>Willkommens-Bereich (Modul 0)</b> ist frei — schau dich unten um. 💜</p>
     </div>
     <div class="claim">Deine Module</div>
     <div id="modules"></div>
@@ -275,6 +281,15 @@
     <p style="color:var(--muted);font-weight:600;margin:6px 0 16px">Hol dir den Kurs — und schalt dir Mama-Maus &amp; Community dazu, wann du magst. Monatlich, jederzeit kündbar.</p>
     <div class="demo-note">👀 Vorschau-Modus: Ein Tipp auf „kaufen/dazu holen" schaltet die Stufe hier frei (zum Ansehen). Live führen die Buttons zum Checkout.</div>
     <div id="tiers"></div>
+    <div class="c" style="margin-top:18px">
+      <h2 class="f" style="font-size:17px">Schon gekauft? 🎟️</h2>
+      <p style="font-size:14px;color:#5f5766;font-weight:600;margin:4px 0 12px">Gib deinen Zugangscode aus der Bestell-E-Mail ein.</p>
+      <div style="display:flex;gap:10px">
+        <input id="codeInput" type="text" placeholder="Zugangscode" style="flex:1;border:2px solid #e0d8ee;border-radius:14px;padding:12px;font-family:'Nunito';font-weight:700;font-size:15px;text-transform:uppercase;background:#fff;color:var(--ink)">
+        <button onclick="redeem()" style="border:0;background:var(--lav);color:#fff;font-family:'Fredoka';font-weight:600;border-radius:14px;padding:0 22px;cursor:pointer">Einlösen</button>
+      </div>
+      <div id="codeMsg" style="font-size:13px;font-weight:700;margin-top:10px"></div>
+    </div>
   </section>
 </main>
 
@@ -386,6 +401,8 @@ const isDone=id=>store.done.includes(id);
 const PRICES={kurs:'147 €',maus:'12,90 €/Monat',community:'9,90 €/Monat',combo:'19,90 €/Monat'};
 // ⬇️ CopeCart-Checkout-Links hier einsetzen (Anne):
 const CHECKOUT={kurs:'#',maus:'#',community:'#',combo:'#'};
+// ⬇️ Zugangscodes aus CopeCart hier eintragen (Platzhalter → echte Codes):
+const CODES={kurs:'KURS147',maus:'MAUS',community:'COMMUNITY',combo:'ALLES'};
 const acc={
   get kurs(){return localStorage.getItem('pippin_kurs')==='1';},      set kurs(v){localStorage.setItem('pippin_kurs',v?'1':'0');},
   get maus(){return localStorage.getItem('pippin_maus')==='1';},      set maus(v){localStorage.setItem('pippin_maus',v?'1':'0');},
@@ -511,6 +528,21 @@ function buy(key){
   else if(key==='combo'){acc.maus=true;acc.community=true;}
   else if(key==='maus')acc.maus=true;
   else if(key==='community')acc.community=true;
+  applyAccess();renderModules();renderShop();
+}
+function redeem(){
+  const v=(document.getElementById('codeInput').value||'').trim().toUpperCase();
+  const msg=document.getElementById('codeMsg');
+  if(!v){msg.textContent='';return;}
+  let hit=null;
+  Object.keys(CODES).forEach(k=>{if(CODES[k] && v===CODES[k].toUpperCase())hit=k;});
+  if(!hit){msg.style.color='#c0392b';msg.textContent='Code nicht erkannt — bitte prüfe deine Bestell-E-Mail.';return;}
+  if(hit==='kurs')acc.kurs=true;
+  else if(hit==='combo'){acc.maus=true;acc.community=true;}
+  else if(hit==='maus')acc.maus=true;
+  else if(hit==='community')acc.community=true;
+  msg.style.color='#5a8a5a';msg.textContent='✓ Freigeschaltet! Viel Freude. 💜';
+  document.getElementById('codeInput').value='';
   applyAccess();renderModules();renderShop();
 }
 
